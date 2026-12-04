@@ -968,7 +968,10 @@ svg.arrow{position:absolute;inset:0;width:1600px;height:900px;pointer-events:non
 @media print{#pdv{display:none!important}.fp i{display:none}.reel1 .fr{transition:none}.m4 .pn:hover{flex-grow:1}}
 
 /* 4-dic-2026: navegación siempre visible y más grande; cuadro de búsqueda con lupa */
-#nav{opacity:1!important;right:20px;bottom:16px;gap:10px;background:rgba(255,255,255,.97);border:1px solid #C9D6EA;border-radius:34px;
+/* 4-dic-2026 (Hernando: "revisa que esto no se cruce con imágenes u otros elementos"): la lámina se escala sobre el
+   alto de la ventana menos una franja de 92 px; la barra vive en esa franja y nunca tapa la lámina */
+#deck{bottom:92px}
+#nav{opacity:1!important;right:20px;bottom:12px;gap:10px;background:rgba(255,255,255,.97);border:1px solid #C9D6EA;border-radius:34px;
   padding:6px 8px;box-shadow:0 6px 22px rgba(0,32,96,.16);font:700 19px Calibri,Carlito,"Segoe UI",sans-serif;color:var(--navy)}
 #nav button{width:50px;height:50px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:30px;line-height:1;
   display:inline-flex;align-items:center;justify-content:center;transition:transform .1s cubic-bezier(.2,0,0,1),background .15s}
@@ -978,17 +981,17 @@ svg.arrow{position:absolute;inset:0;width:1600px;height:900px;pointer-events:non
 #nav #fs{width:40px;height:40px;font-size:19px;background:#fff;color:var(--navy);border:1px solid #C9D6EA}
 #nav #fs:hover{background:var(--bg)}
 #nav #cnt{min-width:66px;text-align:center;font-variant-numeric:tabular-nums}
-#nav #bus{display:flex;align-items:center;gap:8px;height:50px;width:300px;border:2px solid var(--navy);border-radius:25px;padding:0 14px;
-  background:#fff;color:var(--navy);margin-right:6px;cursor:text}
-#nav #bus svg{flex:none}
-#nav #bus input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 18px Calibri,Carlito,"Segoe UI",sans-serif;color:var(--ink)}
+#nav #bus{display:flex;align-items:center;gap:10px;height:56px;width:440px;border:2px solid var(--navy);border-radius:28px;padding:0 18px;
+  background:#fff;color:var(--navy);margin-right:8px;cursor:text}
+#nav #bus svg{flex:none;width:26px;height:26px}
+#nav #bus input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 21px Calibri,Carlito,"Segoe UI",sans-serif;color:var(--ink)}
 #nav #bus input::placeholder{color:#6B7391}
 #nav #bus input::-webkit-search-cancel-button{cursor:pointer}
 #nav #bus:focus-within{box-shadow:0 0 0 3px rgba(114,198,238,.6)}
 #navh{position:absolute;right:8px;bottom:calc(100% + 10px);white-space:nowrap;background:var(--navy);color:#fff;font-size:17px;font-weight:700;
   padding:9px 15px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s ease}
 #navh.on{opacity:1}
-#bq{position:fixed;right:20px;bottom:86px;z-index:90;width:min(640px,calc(100vw - 40px));max-height:min(62vh,560px);display:flex;flex-direction:column;
+#bq{position:fixed;right:20px;bottom:92px;z-index:90;width:min(640px,calc(100vw - 40px));max-height:min(62vh,560px);display:flex;flex-direction:column;
   background:#fff;border:1px solid #C9D6EA;border-radius:14px;box-shadow:0 18px 50px rgba(0,20,60,.25);overflow:hidden;
   font-family:Calibri,Carlito,"Segoe UI",sans-serif;opacity:0;transform:translateY(8px);pointer-events:none;
   transition:opacity .15s ease,transform .2s cubic-bezier(.2,0,0,1)}
@@ -1005,8 +1008,13 @@ svg.arrow{position:absolute;inset:0;width:1600px;height:900px;pointer-events:non
 /* con el detalle de producto abierto solo queda el cuadro de búsqueda: las flechas de lámina taparían Anterior / Siguiente producto */
 body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs{display:none}body.pdon #nav #bus{margin-right:0}
 #pdv .pie{right:380px}
-@media (max-width:900px){#nav #bus{width:190px}}
-@media (max-width:600px){#nav{left:10px;right:10px;justify-content:space-between}#nav #bus{flex:1;width:auto}#nav button{width:44px;height:44px}#nav #fs{display:none}
+@media (max-width:1100px){#nav #bus{width:300px}}
+/* celular y tableta (Hernando, 4-dic: "en celular el buscador queda muy grande"): barra compacta en una franja de 64 px;
+   la letra del cuadro queda en 16 px para que el iPhone no acerque la página al escribir */
+@media (max-width:900px),(max-height:560px){#deck{bottom:64px}#nav{bottom:6px;padding:5px 6px;gap:6px;font-size:16px}
+  #nav #bus{height:40px;width:220px;padding:0 12px;gap:6px;margin-right:2px}#nav #bus svg{width:18px;height:18px}#nav #bus input{font-size:16px}
+  #nav button{width:40px;height:40px;font-size:24px}#nav #fs{width:34px;height:34px;font-size:16px}#nav #cnt{min-width:50px}#bq{bottom:64px}}
+@media (max-width:600px){#nav{left:10px;right:10px;justify-content:space-between}#nav #bus{flex:1;width:auto}#nav #fs{display:none}
   #bq{right:10px;width:calc(100vw - 20px)}}
 @media (prefers-reduced-motion:reduce){#bq{transition:opacity .15s ease;transform:none}#nav button{transition:none}}
 @media print{#bq,#bq-ir{display:none!important}}
@@ -1217,7 +1225,7 @@ body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs
   $$('.vplay').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var pv=b.parentNode,v=$('video',pv);vsrc(v);v.muted=false;v.currentTime=0;
     var p=v.play();if(p&&p.then)p.then(function(){pv.classList.add('playing')});else pv.classList.add('playing');};});
 
-  function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='scale('+k+')';}
+  function fit(){var nb=(innerWidth<=900||innerHeight<=560)?64:92,k=Math.min(innerWidth/1600,(innerHeight-nb)/900);st.style.transform='scale('+k+')';}
   function foco(){var sl=S[i];if(!sl.dataset.steps)return;if(!pres)step=0;$$(sl.dataset.focus,sl).forEach(function(e,k){e.classList.toggle('dim',step>0&&k!==step-1)});}
   function show(n){S[i].classList.remove('on');$$('video.fv').forEach(function(v){v.pause()});i=n;step=0;S[i].classList.add('on');foco();
     var sl=S[i],it=$('.it.on',sl);if(it)sel(sl,+it.dataset.i,true);
@@ -1439,6 +1447,11 @@ body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs
 })();
 </script>
 
+<script>
+/* 4-dic-2026: en celular el texto guía del cuadro se acorta para que quepa completo */
+(function(){var i=document.getElementById('bqi');if(!i)return;
+  function p(){i.placeholder=innerWidth<=900?'Buscar producto':'Buscar producto o referencia';}p();addEventListener('resize',p);})();
+</script>
 <script>
 /* 4-dic-2026: cuadro de búsqueda con lupa y ayuda de navegación */
 (function(){
