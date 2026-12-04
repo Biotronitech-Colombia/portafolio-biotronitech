@@ -1024,6 +1024,19 @@ body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs
   #navh{white-space:normal;right:0;max-width:calc(100vw - 20px);font-size:15px;line-height:1.25;text-align:center}}
 @media (max-width:380px){#nav{left:6px;right:6px;gap:4px;padding:4px 5px}#nav #bus{height:38px;padding:0 9px;gap:5px}
   #nav button{width:36px;height:38px;font-size:22px}#nav #cnt{min-width:40px;font-size:14px}}
+/* 4-dic-2026 (noche, Hernando): la barra queda solo con la lupa, ‹, contador y ›. La lupa es un botón redondo navy
+   como las flechas; al tocarla (o con la tecla /) se despliega el cuadro de búsqueda (#nav.bab) y al salir se recoge */
+#nav #fs{display:none!important}
+#nav #bus{transition:width .2s cubic-bezier(.2,0,0,1),background-color .15s ease}
+#nav:not(.bab) #bus{flex:none!important;width:50px;height:50px;padding:0;gap:0;justify-content:center;cursor:pointer;
+  background:var(--navy);color:#fff;border-color:var(--navy);margin-right:0}
+#nav:not(.bab) #bus:hover{background:#0B3A8C}
+#nav:not(.bab) #bus input{flex:0 0 0;width:0;padding:0;opacity:0}
+#nav:not(.bab) #bus svg{width:24px;height:24px}
+@media (max-width:900px),(max-height:560px){#nav:not(.bab) #bus{width:40px;height:40px}#nav:not(.bab) #bus svg{width:19px;height:19px}}
+@media (max-width:600px){#nav:not(.bab){left:auto;justify-content:flex-end}}
+@media (max-width:380px){#nav:not(.bab) #bus{width:36px;height:38px}}
+@media (prefers-reduced-motion:reduce){#nav #bus{transition:none}}
 /* celular vertical: la lámina es horizontal; se sugiere girar el teléfono (como el perfil corporativo) */
 #rot{display:none}
 @media (orientation:portrait) and (max-width:700px){#rot{display:block;position:fixed;left:12px;right:12px;top:18px;text-align:center;
@@ -1519,6 +1532,11 @@ body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs
   bq.addEventListener('mousedown',function(ev){ev.preventDefault();});   /* que el cuadro no pierda el foco al elegir */
   bq.addEventListener('click',function(ev){ev.stopPropagation();var li=ev.target.closest?ev.target.closest('li'):null;if(li)ir(res[+li.dataset.i]);});
   inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==inp)muestra(false)},120);});
+  /* 4-dic-2026 (noche, Hernando: "deja la lupa desplegable para darle más espacio al contenido"): cerrada solo se ve
+     el botón de la lupa; al tocarla se abre el cuadro y al salir de él se vuelve a cerrar */
+  var nv=document.getElementById('nav');
+  inp.addEventListener('focus',function(){nv.classList.add('bab');});
+  inp.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==inp)nv.classList.remove('bab');},150);});
   /* con el detalle abierto, sus teclas no deben tragarse lo que se escribe en el cuadro */
   document.addEventListener('keydown',function(e){var tag=(e.target&&e.target.tagName)||'';
     if(e.target===inp)return;
