@@ -968,13 +968,14 @@ svg.arrow{position:absolute;inset:0;width:1600px;height:900px;pointer-events:non
 @media print{#pdv{display:none!important}.fp i{display:none}.reel1 .fr{transition:none}.m4 .pn:hover{flex-grow:1}}
 
 /* 4-dic-2026: navegación siempre visible y más grande; cuadro de búsqueda con lupa */
-/* 4-dic-2026 (Hernando: "revisa que esto no se cruce con imágenes u otros elementos"): la lámina se escala sobre el
-   alto de la ventana menos una franja de 92 px; la barra vive en esa franja y nunca tapa la lámina */
-#deck{bottom:92px}
-#nav{opacity:1!important;right:20px;bottom:12px;gap:10px;background:rgba(255,255,255,.97);border:1px solid #C9D6EA;border-radius:34px;
+/* 4-dic-2026 (Hernando, tarde): sin franja aparte, la lámina usa toda la pantalla; la barra queda tenue para no tapar
+   el texto y se aclara al pasar el mouse, al escribir o con el detalle de producto abierto */
+#nav{opacity:.4!important;transition:opacity .2s ease;right:20px;bottom:12px;gap:10px;background:rgba(255,255,255,.97);border:1px solid #C9D6EA;border-radius:34px;
   padding:6px 8px;box-shadow:0 6px 22px rgba(0,32,96,.16);font:700 19px Calibri,Carlito,"Segoe UI",sans-serif;color:var(--navy)}
 #nav button{width:50px;height:50px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:30px;line-height:1;
   display:inline-flex;align-items:center;justify-content:center;transition:transform .1s cubic-bezier(.2,0,0,1),background .15s}
+#nav:hover,#nav:focus-within,body.pdon #nav{opacity:1!important}
+@media (hover:none){#nav{opacity:.7!important}}
 #nav button:hover{background:#0B3A8C}
 #nav button:active{transform:scale(.96)}
 #nav button:disabled{opacity:.35}
@@ -1009,9 +1010,9 @@ svg.arrow{position:absolute;inset:0;width:1600px;height:900px;pointer-events:non
 body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs{display:none}body.pdon #nav #bus{margin-right:0}
 #pdv .pie{right:380px}
 @media (max-width:1100px){#nav #bus{width:300px}}
-/* celular y tableta (Hernando, 4-dic: "en celular el buscador queda muy grande"): barra compacta en una franja de 64 px;
+/* celular y tableta (Hernando, 4-dic: "en celular el buscador queda muy grande"): barra compacta;
    la letra del cuadro queda en 16 px para que el iPhone no acerque la página al escribir */
-@media (max-width:900px),(max-height:560px){#deck{bottom:64px}#nav{bottom:6px;padding:5px 6px;gap:6px;font-size:16px}
+@media (max-width:900px),(max-height:560px){#nav{bottom:6px;padding:5px 6px;gap:6px;font-size:16px}
   #nav #bus{height:40px;width:220px;padding:0 12px;gap:6px;margin-right:2px}#nav #bus svg{width:18px;height:18px}#nav #bus input{font-size:16px}
   #nav button{width:40px;height:40px;font-size:24px}#nav #fs{width:34px;height:34px;font-size:16px}#nav #cnt{min-width:50px}#bq{bottom:64px}}
 @media (max-width:600px){#nav{left:10px;right:10px;justify-content:space-between}#nav #bus{flex:1;width:auto}#nav #fs{display:none}
@@ -1225,7 +1226,7 @@ body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs
   $$('.vplay').forEach(function(b){b.onclick=function(ev){ev.stopPropagation();var pv=b.parentNode,v=$('video',pv);vsrc(v);v.muted=false;v.currentTime=0;
     var p=v.play();if(p&&p.then)p.then(function(){pv.classList.add('playing')});else pv.classList.add('playing');};});
 
-  function fit(){var nb=(innerWidth<=900||innerHeight<=560)?64:92,k=Math.min(innerWidth/1600,(innerHeight-nb)/900);st.style.transform='scale('+k+')';}
+  function fit(){var k=Math.min(innerWidth/1600,innerHeight/900);st.style.transform='scale('+k+')';}
   function foco(){var sl=S[i];if(!sl.dataset.steps)return;if(!pres)step=0;$$(sl.dataset.focus,sl).forEach(function(e,k){e.classList.toggle('dim',step>0&&k!==step-1)});}
   function show(n){S[i].classList.remove('on');$$('video.fv').forEach(function(v){v.pause()});i=n;step=0;S[i].classList.add('on');foco();
     var sl=S[i],it=$('.it.on',sl);if(it)sel(sl,+it.dataset.i,true);
