@@ -1048,6 +1048,8 @@ body.pdon #nav #prev,body.pdon #nav #cnt,body.pdon #nav #next,body.pdon #nav #fs
 @media (max-width:600px){#nav:not(.bab){left:auto;justify-content:flex-end}}
 @media (max-width:380px){#nav:not(.bab) #bus{width:36px;height:38px}}
 @media (prefers-reduced-motion:reduce){#nav #bus{transition:none}}
+/* 9-dic-2026 (Hernando): la barra de abajo un 20 % más pequeña en pantallas de computador; en el celular ya es compacta */
+@media (min-width:901px) and (min-height:561px){#nav{zoom:.8}}
 /* celular vertical: la lámina es horizontal; se sugiere girar el teléfono (como el perfil corporativo) */
 #rot{display:none}
 @media (orientation:portrait) and (max-width:700px){#rot{display:block;position:fixed;left:12px;right:12px;top:18px;text-align:center;
